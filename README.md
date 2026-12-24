@@ -2,7 +2,7 @@
 
 An [OpenClaw](https://docs.openclaw.ai) plugin (id `ask-research`) that gives an agent one tool, `ask_research(question)`. The tool runs the research agent on that one question and returns its answer verbatim. It is for an agent that cannot use `sessions_send` but needs a researched answer.
 
-**Status:** experimental, private. Built against OpenClaw 2026.10.8. What has and hasn't been checked on a live gateway is in [docs/verification.md](docs/verification.md).
+**Status:** experimental. Built against OpenClaw 2026.10.8. What has and hasn't been checked on a live gateway is in [docs/verification.md](docs/verification.md).
 
 ## Get started
 
