@@ -7,9 +7,7 @@ An [OpenClaw](https://docs.openclaw.ai) plugin (id `ask-research`) that gives an
 ## Get started
 
 ```sh
-npm ci --ignore-scripts
-git config core.hooksPath .githooks   # once per clone: scripts/check runs on every push
-scripts/check
+scripts/check   # installs the packages first; run it before every push
 ```
 
 Install into a gateway from a checkout, then allow the tool for the agent that should have it:
