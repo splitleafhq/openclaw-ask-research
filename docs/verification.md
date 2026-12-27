@@ -10,7 +10,7 @@
   - the target agent: the default `research`, a configured id in the session key and in failure lines;
   - invalid `agentId` and `timeoutMs` falling back to their defaults;
   - the registered tool: one `ask_research` tool matching the manifest contract and id, text content, the question passed on unchanged, a blank question refused without a run.
-- **Typecheck** against the OpenClaw 2026.10.8 plugin SDK.
+- **Typecheck** against the OpenClaw plugin SDK version that `package.json` pins.
 - **Spike** (`ask-research`, the plain JavaScript version this plugin was ported from), in an isolated profile on OpenClaw 2026.10.8: a sub-agent without `sessions_send` called `ask_research`, the research agent answered, and it kept its web tools.
 
 ## Not yet checked on a live gateway
@@ -24,6 +24,6 @@
 - Other versions: nothing below 2026.10.8 was tried; `peerDependencies` and `compat` say `>=2026.10.8`.
 - Failure texts as the calling agent sees them.
 
-## Known open issue
+## Known limit
 
-`handoff-guard` (the sibling plugin that blocks secrets and personal data in text sent between agents) inspects only `sessions_send` and `sessions_spawn` (`AGENT_TEXT_TOOLS` in its `src/rules.ts`). Text sent through `ask_research` goes to another agent and is not checked by it. This plugin does not fix that.
+Text sent through `ask_research` goes to another agent, and this plugin does not check it. `handoff-guard` (the sibling plugin that blocks secrets and personal data in text sent between agents) checks it from version 0.1.2 on (`AGENT_TEXT_TOOLS` in its `src/rules.ts`).

@@ -37,4 +37,4 @@ OpenClaw rejects an invalid value when it loads the plugin. A timeout ends the w
 
 ## License
 
-All rights reserved; see [LICENSE](LICENSE).
+MIT; see [LICENSE](LICENSE).
