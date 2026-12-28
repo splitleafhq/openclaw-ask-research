@@ -22,7 +22,8 @@ The tool returns a line of text and does not throw for these:
 
 | Case | Text |
 | --- | --- |
-| `status` is not `ok` | `<agentId> did not finish: <status>` and the run's `error`, when there is one |
+| `status` is `timeout` | `<agentId> did not finish in time and may still be running in session <sessionKey>; asking again repeats the work` |
+| `status` is `error` or `pending` | `<agentId> did not finish: <status>` and the run's `error`, when there is one |
 | no assistant text in the last 20 messages | `<agentId> returned no text` |
 | `question` is missing, not a string or blank | `ask_research needs a non-empty question`; no run starts |
 
@@ -37,7 +38,7 @@ An error thrown by `run`, `waitForRun` or `getSessionMessages` is not caught; th
 | `agentId` | `research` | letters, digits, `_` and `-`, starting with a letter or digit; anything else falls back |
 | `timeoutMs` | `600000` | a positive integer; anything else falls back |
 
-The manifest schema states the same limits. Whether the host rejects a config that breaks them or passes it through (and so reaches the fallback) is unverified, see [verification.md](verification.md).
+The manifest schema states the same limits. The host rejects a config that breaks them before it registers the plugin. That is read from the loader source, not seen on a running gateway; see [verification.md](verification.md).
 
 ## Not done
 
